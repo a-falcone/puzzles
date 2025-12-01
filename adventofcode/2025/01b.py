@@ -12,7 +12,6 @@ if __name__ == "__main__":
 
     answer = 0
     dial = 50
-    last_hundreds = dial // 100
 
     for rotation in data:
 
