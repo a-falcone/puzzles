@@ -9,7 +9,6 @@ def load_data(filename: str) -> list:
 
 if __name__ == "__main__":
     data = load_data("01.data")
-#    data = load_data("01.test")
 
     answer = 0
 
