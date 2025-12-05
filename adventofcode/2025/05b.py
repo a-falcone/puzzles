@@ -14,12 +14,10 @@ if __name__ == "__main__":
     for working_range in ranges:
         ranges_copy = combined_ranges.copy()
         for r in ranges_copy:
-            if working_range[0] <= r[0] <= r[1] <= working_range[1]:
-                combined_ranges.remove(r)
+            if working_range[1] < r[0] or r[1] < working_range[0]:
                 continue
-            if r[0] <= working_range[0] <= r[1] or r[0] <= working_range[1] <= r[1]:
-                combined_ranges.remove(r)
-                working_range = (min(r[0], working_range[0]), max(r[1], working_range[1]))
+            combined_ranges.remove(r)
+            working_range = (min(r[0], working_range[0]), max(r[1], working_range[1]))
         combined_ranges.add(working_range)
 
     answer = 0
